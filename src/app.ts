@@ -24,7 +24,7 @@ app.use(
 
 app.use(
 	cors({
-		origin: ["http://13.235.8.146"],
+		origin: ["http://localhost:4200", "http://13.235.8.146"],
 		credentials: true,
 	}),
 );
