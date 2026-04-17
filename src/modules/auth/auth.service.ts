@@ -41,16 +41,16 @@ export class AuthService {
 
 		const OTP_COOLDOWN_MS = env.otpExpiryMinutes * 60 * 1000;
 
-		// if (otpRequestsCount >= 2 && lastSent) {
-		// 	const diff = now.getTime() - new Date(lastSent).getTime();
+		if (otpRequestsCount >= 2 && lastSent) {
+			const diff = now.getTime() - new Date(lastSent).getTime();
 
-		// 	if (diff < OTP_COOLDOWN_MS) {
-		// 		const waitTime = Math.ceil((OTP_COOLDOWN_MS - diff) / 1000);
-		// 		throw new Error(
-		// 			`Please wait ${waitTime}s before requesting OTP again`,
-		// 		);
-		// 	}
-		// }
+			if (diff < OTP_COOLDOWN_MS) {
+				const waitTime = Math.ceil((OTP_COOLDOWN_MS - diff) / 1000);
+				throw new Error(
+					`Please wait ${waitTime}s before requesting OTP again`,
+				);
+			}
+		}
 
 		const otp = generateOTP();
 
